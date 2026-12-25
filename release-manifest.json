@@ -1,15 +1,27 @@
 {
-  "release": "13.0.1",
-  "total_files": 361,
-  "total_bytes": 147044494,
+  "release": "13.1.0",
+  "total_files": 365,
+  "total_bytes": 147062861,
   "files": {
     "404.html": {
       "bytes": 894,
-      "sha256": "00e5fb3f65f63c9ec54781aec0500457d99f1f71b785584cbde745fcab57ccca"
+      "sha256": "4689cc9adb4bbb1db99872caae32d93349514e590b65ca5189a55670219c3dc1"
     },
     "altanai/index.html": {
-      "bytes": 1393,
-      "sha256": "d7979dec533fc0207eed5164e426ff46023d4c9f737a31eafeafc3ff8f5988c3"
+      "bytes": 2174,
+      "sha256": "90d5517ceac06324664e71be77ae4de632dce18246d8956517b3ce37520c3a2f"
+    },
+    "analytics-config.js": {
+      "bytes": 265,
+      "sha256": "02ff27a3fdbbc8b1d165241ed032ce2a9c921ab96487b3337c2a8fd477f1484c"
+    },
+    "analytics.css": {
+      "bytes": 1850,
+      "sha256": "deb713a3f32bc704befc8821e2e01819ea3757ed156daa10eedfec90d1bffa31"
+    },
+    "analytics.js": {
+      "bytes": 10955,
+      "sha256": "8bacaa0aab473d2eb6573477b989fbda1d5e9bb74128e1aa9324009cc237b9cf"
     },
     "app.js": {
       "bytes": 20587,
@@ -87,9 +99,13 @@
       "bytes": 268,
       "sha256": "1b4ca31f67d0ee7b38cac1e8ad4eb2f6b49717d31cb1962be6811db40e533415"
     },
+    "gizlilik/index.html": {
+      "bytes": 3648,
+      "sha256": "a4ef8d8ffe3df19ddf8eb9238d1d6271b6e29f2fd0cea8f42f7c93a45068bac4"
+    },
     "index.html": {
-      "bytes": 15934,
-      "sha256": "9132fcf3072386c1fd821b9e07b23c89c17f7c7627e0482858d686d729126fac"
+      "bytes": 16700,
+      "sha256": "f91b7d276d6a9fd1b2be909f34c0dac9821558149677baa0faa6c71ed4634f32"
     },
     "ozel/0.pdf": {
       "bytes": 727421,
@@ -220,8 +236,8 @@
       "sha256": "7d75a966bc468e5f7b5db7b0303abded5c4f43f2ab12235e7d9038fba3efc1f6"
     },
     "release.json": {
-      "bytes": 237,
-      "sha256": "0c830541d3b1c382d6c08678ec7a70d5eb8dd88dccf4b6c73669f7863958ac52"
+      "bytes": 339,
+      "sha256": "dc945d3a44d00f4a4cd5aa7d1fb394fc3fa5fb29690c4fb3575649707576855a"
     },
     "robots.txt": {
       "bytes": 66,
