@@ -1,6 +1,6 @@
 {
   "name": "altancore-bc01",
-  "version": "13.0.0",
+  "version": "13.0.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -13,8 +13,7 @@
     "test:counter": "node --test scripts/counter.test.mjs",
     "test:browser": "node scripts/browser.test.mjs",
     "verify:live": "node scripts/verify-live.mjs",
-    "build": "npm run verify && npm run test:runtime && npm run test:counter && npm run test:http",
-    "deploy:worker": "npm run build && npx --yes wrangler@4 deploy",
+    "build": "npm run verify && npm run test:runtime && npm run test:http",
     "test:runtime": "node --test scripts/runtime.test.mjs",
     "test:http": "node --test scripts/http.test.mjs"
   }

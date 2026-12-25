@@ -62,7 +62,7 @@ dialog{max-height:90vh;max-height:90dvh}
  .hero h1,.large-text .hero h1{font-size:clamp(2.4rem,11vw,3.2rem)}
 }
 
-/* Social account links and anonymous shared visit counter */
+/* Social account links */
 .topbar .brand,.top-actions{flex-shrink:0}
 .topbar .social-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;min-width:39px;padding:7px 10px;white-space:nowrap}
 .x-mark{font-size:1.22rem;line-height:1}
@@ -70,9 +70,6 @@ dialog{max-height:90vh;max-height:90dvh}
 .youtube-mark::after{content:"";width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:6px solid white;margin-left:1px}
 .footer-end{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex-shrink:0}
 .footer-end>a{color:var(--gold)}
-.visit-counter{display:flex;flex-direction:column;align-items:flex-end;gap:0;line-height:1.25;border-top:1px solid #ffffff22;padding-top:8px}
-.visit-counter strong{font-size:1.35rem;font-variant-numeric:tabular-nums;color:var(--gold)}
-.visit-counter span{font-size:.72rem;text-align:right;max-width:175px}
 @media (min-width:851px) and (max-width:1080px){
   .topbar nav{display:none;position:absolute;top:78px;left:0;right:0;background:#102229;flex-direction:column;align-items:stretch;padding:22px;box-shadow:0 10px 20px #0004;gap:4px}
   .topbar nav.open{display:flex}

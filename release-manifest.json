@@ -1,19 +1,15 @@
 {
-  "release": "13.0.0",
-  "total_files": 363,
-  "total_bytes": 147047447,
+  "release": "13.0.1",
+  "total_files": 361,
+  "total_bytes": 147044494,
   "files": {
-    "_headers": {
-      "bytes": 1007,
-      "sha256": "5289b6eb066c57e3e72c361f07d06585f318270efef91c769a0b85d772068814"
-    },
     "404.html": {
       "bytes": 894,
-      "sha256": "befdb153ebfb396c0693513ef6e0db7747c43f9f22555cd49786fdfce7bf09c2"
+      "sha256": "00e5fb3f65f63c9ec54781aec0500457d99f1f71b785584cbde745fcab57ccca"
     },
     "altanai/index.html": {
       "bytes": 1393,
-      "sha256": "23ccdf2141cb5eb8ca974c4a2ccd8eecc4d76e51116c0dca1f43d03031407770"
+      "sha256": "d7979dec533fc0207eed5164e426ff46023d4c9f737a31eafeafc3ff8f5988c3"
     },
     "app.js": {
       "bytes": 20587,
@@ -75,10 +71,6 @@
       "bytes": 5371,
       "sha256": "15a5f12493cf4e91274bebbf458a90fcb7a0b4ea5429751b9ca896e1a67070dc"
     },
-    "counter.js": {
-      "bytes": 1574,
-      "sha256": "ebb62c3195bd1d7edbe9bf7dcda0ed2dbaf8d4e562527108e6ee8a7e4d4722c9"
-    },
     "data/investigation.js": {
       "bytes": 71692,
       "sha256": "c5c10e50f448e34d865061f8995d8f2d2c038c9cfb2e0979e1191513c06bb6fc"
@@ -96,8 +88,8 @@
       "sha256": "1b4ca31f67d0ee7b38cac1e8ad4eb2f6b49717d31cb1962be6811db40e533415"
     },
     "index.html": {
-      "bytes": 15965,
-      "sha256": "bac9d877632bc2c40376bd5e0c7930ef93a21203ce0b5a72be6c703d20e60025"
+      "bytes": 15934,
+      "sha256": "9132fcf3072386c1fd821b9e07b23c89c17f7c7627e0482858d686d729126fac"
     },
     "ozel/0.pdf": {
       "bytes": 727421,
@@ -229,7 +221,7 @@
     },
     "release.json": {
       "bytes": 237,
-      "sha256": "6b4442dc5b359baa85f2df54511085cdcb82c6b987c0c0bfee38e85a4ed5fd72"
+      "sha256": "0c830541d3b1c382d6c08678ec7a70d5eb8dd88dccf4b6c73669f7863958ac52"
     },
     "robots.txt": {
       "bytes": 66,
@@ -1448,8 +1440,8 @@
       "sha256": "86b2ebff3e7e0cd0b774e6e8a3474ccbeeb5d51c46c9c415a3deca6bacd6650e"
     },
     "style.css": {
-      "bytes": 28677,
-      "sha256": "663ff1e21a77040037e2935a00d7066e7f2bfdbcef6564306f198bf50509c059"
+      "bytes": 28336,
+      "sha256": "5f117fe873b24c2c75859083d67f72db2ef533c5daab0bad61d7d3427c2f3c54"
     },
     "tree.js": {
       "bytes": 2443,

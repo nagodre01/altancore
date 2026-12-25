@@ -12,7 +12,8 @@ try {
  browser=await chromium.launch(options);
  const context=await browser.newContext({viewport:{width:1440,height:900}});
  const page=await context.newPage();
- const errors=[];
+ const errors=[],externalRequests=[];
+ page.on('request',r=>{if(!r.url().startsWith(url+'/')&&!r.url().startsWith('data:'))externalRequests.push(r.url())});
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url+'/',{waitUntil:'load'});
  await page.waitForFunction(()=>document.documentElement.dataset.acReady==='base,research,tree');
@@ -29,7 +30,7 @@ try {
  await page.locator('#caseGrid [data-case]').first().click();assert.equal(await page.locator('#detailDialog').isVisible(),true);
  await page.locator('#closeDetail').click();
  await page.locator('#shareTop').click();assert.equal(await page.locator('#shareDialog').isVisible(),true);await page.locator('#closeShare').click();
- assert.equal(await page.locator('#visitStatus').innerText(),'Önizleme · sayaç devre dışı');
+ assert.equal(await page.locator('#visitStatus, #visitCount, .visit-counter').count(),0,'Legacy counter must not render');
  // Local video playback/metadata and correct delivery with Range requests.
  await page.locator('#film').scrollIntoViewIfNeeded();
  await page.waitForFunction(()=>document.getElementById('film').readyState>=1,undefined,{timeout:15000});
@@ -80,6 +81,7 @@ try {
    await broken.close();
  }
  assert.deepEqual(errors,[],'Unexpected client-side exceptions');
+ assert.deepEqual(externalRequests,[],'Site must operate without external background requests');
  console.log('PASS browser: desktop, 390/320 px mobile, sections, search, share, videos, deep-link, reader, AltanAI, fault injection.');
 } finally {
  if(browser)await browser.close();

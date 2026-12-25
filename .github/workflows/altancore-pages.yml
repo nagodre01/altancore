@@ -31,8 +31,6 @@ jobs:
         run: |
           mkdir -p _site
           cp -a public/. _site/
-          # _headers is a Cloudflare configuration file, not a GitHub Pages asset.
-          rm -f _site/_headers
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

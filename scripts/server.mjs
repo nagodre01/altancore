@@ -15,7 +15,7 @@ export function startServer(port=0,host='127.0.0.1'){
    if(!file.startsWith(root+path.sep)||path.basename(file)==='_headers'){res.writeHead(404);res.end();return}
    let status=200;
    if(!fs.existsSync(file)||!fs.statSync(file).isFile()){file=path.join(root,'404.html');status=404;}
-   const st=fs.statSync(file),h={'Content-Type':mime[path.extname(file).toLowerCase()]||'application/octet-stream','X-Content-Type-Options':'nosniff','Accept-Ranges':'bytes','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self' https://ziyaretci-sayaci.erdoganaltan.workers.dev; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"};
+   const st=fs.statSync(file),h={'Content-Type':mime[path.extname(file).toLowerCase()]||'application/octet-stream','X-Content-Type-Options':'nosniff','Accept-Ranges':'bytes','Cache-Control':'no-store','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'"};
    let start=0,end=st.size-1;
    if(req.headers.range&&status===200){
     const m=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range);

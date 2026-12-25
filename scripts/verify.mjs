@@ -22,7 +22,7 @@ const fileMap=Object.fromEntries(walk(pub).map(p=>{
 const lock=json(path.join(root,'v12-source-lock.json'));
 assert.equal(Object.keys(lock.files).length,lock.asset_count);
 for(const [name,value] of Object.entries(lock.files))assert.deepEqual(fileMap[name],value,'Changed or missing V12 source: '+name);
-for(const name of ['index.html','altanai/index.html','404.html','_headers','robots.txt','sitemap.xml','assets/altancore-icon.png','style.css','brand.css','base.js','app.js','reader.js','tree.js','counter.js','release.json'])assert(fileMap[name],'Missing required file: '+name);
+for(const name of ['index.html','altanai/index.html','404.html','robots.txt','sitemap.xml','assets/altancore-icon.png','style.css','brand.css','base.js','app.js','reader.js','tree.js','release.json'])assert(fileMap[name],'Missing required file: '+name);
 for(const name of Object.keys(fileMap).filter(n=>n.endsWith('.js'))){
  const checked=spawnSync(process.execPath,['--check',path.join(pub,name)],{encoding:'utf8'});
  assert.equal(checked.status,0,'JS syntax failure '+name+' '+checked.stderr);
@@ -54,11 +54,13 @@ assert.equal(refs.length,rel.source_links);assert.equal(new Set(refs.map(x=>x[0]
 let pages=0;
 for(const [k,n] of Object.entries(pageMap))for(let i=1;i<=n;i++){pages++;assert(fileMap['sayfa/'+k+'-'+i+'.jpg'],'Missing preview '+k+'-'+i)}
 const html=fs.readFileSync(path.join(pub,'index.html'),'utf8');
-const scripts=[...html.matchAll(/<script\s+defer\s+src="([^"?]+)\?v=13\.0\.0"/g)].map(m=>m[1]);
-assert.deepEqual(scripts,['data/investigation.js','data/pages.js','data/map.js','base.js','reader.js','app.js','tree.js','counter.js'],'Script order or version invalid');
+const scripts=[...html.matchAll(/<script\s+defer\s+src="([^"?]+)\?v=13\.0\.1"/g)].map(m=>m[1]);
+assert.deepEqual(scripts,['data/investigation.js','data/pages.js','data/map.js','base.js','reader.js','app.js','tree.js'],'Script order or version invalid');
 assert(html.includes('href="altanai/"')&&html.includes('AltanCore'));
 assert(html.includes('rel="canonical" href="https://altancore.com/"'));
-assert(!html.includes('kamu-zarari-yolsuzluk.erdoganaltan.workers.dev'));
+assert(!html.includes('workers.dev')&&!html.includes('visit-counter')&&!html.includes('counter.js'));
+assert(!fileMap['counter.js']&&!fileMap['_headers'],'Legacy hosting files must not be in public/');
+for(const name of Object.keys(fileMap).filter(n=>/\.(html|js|css)$/i.test(n)))assert(!fs.readFileSync(path.join(pub,name),'utf8').includes('ziyaretci-sayaci.erdoganaltan.workers.dev'),'Legacy counter dependency: '+name);
 assert(fs.readFileSync(path.join(pub,'altanai/index.html'),'utf8').includes('Geliştirme aşamasında'));
 const list={release:rel.release,total_files:Object.keys(fileMap).length,total_bytes:Object.values(fileMap).reduce((n,x)=>n+x.bytes,0),files:fileMap};
 const manifest=path.join(root,'release-manifest.json');
