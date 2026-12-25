@@ -30,6 +30,7 @@ test('every public file delivered intact; missing path 404, media supports range
   }
   assert.equal((await fetch(url+'/nonexistent.js')).status,404);
   assert.equal((await fetch(url+'/_headers')).status,404);
+  assert.equal((await fetch(url+'/counter.js')).status,404);
   const altan=await fetch(url+'/altanai/');assert.equal(altan.status,200);assert.match(await altan.text(),/Geliştirme aşamasında/);
   console.log('HTTP:',ok,'public files verified by SHA-256; both video Range responses passed.');
  } finally {server.closeAllConnections();await new Promise(resolve=>server.close(resolve))}
