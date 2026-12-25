@@ -1,14 +1,17 @@
 'use strict';
-const data=window.BC_DATA;
-const $=id=>document.getElementById(id);
-const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+(() => {
+const {$,esc,notify,openShare,unavailable} = window.AC_CORE;
+const data = window.BC_DATA;
+if (!data || !['documents','cases','scenes','nodes'].every(k => Array.isArray(data[k]) && data[k].length)) {
+  unavailable('Araştırma verileri yüklenemedi.', ['timelineBody','caseGrid','chapterList','networkNodes','docGrid']);
+  return;
+}
 const docs=new Map(data.documents.map(d=>[d.id,d]));
 const cases=new Map(data.cases.map(c=>[c.id,c]));
-let scene=0,category='Tümü',caseLimit=6,docLimit=6,nodeId='cu',savedOnly=false,activeDetail=null,toastTimer;
+let scene=0,category='Tümü',caseLimit=6,docLimit=6,nodeId='cu',savedOnly=false,activeDetail=null;
 let saved=new Set();
-try{saved=new Set(JSON.parse(localStorage.getItem('bc01.saved')||'[]'));if(localStorage.getItem('bc01.large')==='1')document.documentElement.classList.add('large-text')}catch{}
+try{saved=new Set(JSON.parse(localStorage.getItem('bc01.saved')||'[]'));}catch{}
 const saveStorage=()=>{try{localStorage.setItem('bc01.saved',JSON.stringify([...saved]))}catch{}};
-function notify(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2800)}
 function approvedExcerpts(d){return (d.excerpts||[]).filter(e=>e.redaction==='approved'&&e.source_file_verified===true&&/^assets\/evidence\/[a-z0-9-]+\.pdf$/.test(e.url))}
 function safeUrl(d){const e=approvedExcerpts(d)[0];if(!e)return null;try{const v=new URL(e.url,location.href);return v.origin===location.origin?v.href:null}catch{return null}}
 const lmLabel=d=>({supported:'NotebookLM: eşleştirme bildirildi',partial:'Kısmi eşleştirme',missing:'Birincil kaynak eksik'}[d.lm_assessment]||'Eşleştirme bekliyor');
@@ -18,12 +21,6 @@ function mappingList(d){return '<div class="dialog-docs"><h3>NotebookLM kaynak k
 
 function docLink(id){const d=docs.get(id);if(!d)return '';return '<button class="linked-doc" data-doc="'+esc(d.id)+'"><i aria-hidden="true">▤</i><span>'+esc(d.title)+'</span><small>'+esc(d.id)+'</small></button>'}
 function linkList(ids){return ids.map(docLink).join('')}
-function updateProgress(){let max=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(max>0?scrollY/max*100:0)+'%'}
-addEventListener('scroll',updateProgress,{passive:true});addEventListener('resize',updateProgress);
-$('menuBtn').addEventListener('click',()=>{let on=$('nav').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',String(on))});
-$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('nav').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false')}});
-$('reading').setAttribute('aria-pressed',String(document.documentElement.classList.contains('large-text')));
-$('reading').addEventListener('click',()=>{let on=document.documentElement.classList.toggle('large-text');$('reading').setAttribute('aria-pressed',String(on));try{localStorage.setItem('bc01.large',on?'1':'0')}catch{}notify(on?'Büyük yazı modu açık':'Standart yazı boyutu')});
 function sceneArt(s){
  let art='';
  if(s.visual==='date')art='<div class="split-art"><div class="art-block"><span>İsnat edilen gün</span><b>30 Ekim</b><span>2020</span></div><div class="connector">3 gün</div><div class="art-block"><span>Tebliğ</span><b>2 Kasım</b><span>2020</span></div></div>';
@@ -83,10 +80,7 @@ function renderDocs(){const list=visibleDocs();$('resultCount').textContent=list
 ['search','yearFilter','institutionFilter','statusFilter'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',()=>{docLimit=6;renderDocs()}));
 $('savedFilter').onclick=()=>{savedOnly=!savedOnly;docLimit=6;renderDocs()};$('reset').onclick=()=>{$('search').value='';['yearFilter','institutionFilter','statusFilter'].forEach(i=>$(i).value='');savedOnly=false;docLimit=6;renderDocs()};
 function toggleSave(id){if(!docs.has(id))return;const has=saved.has(id);if(has)saved.delete(id);else saved.add(id);saveStorage();renderDocs();if(activeDetail?.kind==='doc'&&activeDetail.id===id){const b=$('dialogContent').querySelector('[data-save]');if(b)b.textContent=has?'☆ İnceleme listeme ekle':'★ Listemden çıkar'}notify(has?'İnceleme listenizden çıkarıldı':'İnceleme listenize eklendi')}
-function openShare(label,param,value){const u=new URL(location.href);u.search='';u.hash='';if(param)u.searchParams.set(param,value);$('shareUrl').value=u.href;$('shareLabel').textContent=label;$('shareX').href='https://twitter.com/intent/tweet?text='+encodeURIComponent(label)+'&url='+encodeURIComponent(u.href);$('shareLinkedIn').href='https://www.linkedin.com/sharing/share-offsite/?url='+encodeURIComponent(u.href);$('shareDialog').showModal()}
-$('closeShare').onclick=()=>$('shareDialog').close();$('shareDialog').addEventListener('click',e=>{if(e.target===$('shareDialog'))$('shareDialog').close()});
-$('copyLink').onclick=async()=>{try{await navigator.clipboard.writeText($('shareUrl').value);notify('Bağlantı kopyalandı')}catch{$('shareUrl').select();if(document.execCommand('copy'))notify('Bağlantı kopyalandı');else notify('Bağlantıyı seçip elle kopyalayabilirsiniz')}};
-$('shareTop').onclick=()=>openShare('Çukurova Üniversitesi: kamu zararı ve yolsuzluk iddiaları, 2017–2026 | Belgeler Konuşuyor');$('filmShare').onclick=()=>openShare('Belgeler Konuşuyor · Video '+fmtTime(film.currentTime),'t',Math.floor(film.currentTime));
+$('filmShare').onclick=()=>openShare('AltanCore · Video '+fmtTime(film.currentTime),'t',Math.floor(film.currentTime));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
  if(d.scene!==undefined)selectScene(Number(d.scene),true);
  else if(d.cat!==undefined){category=d.cat;caseLimit=6;renderCases()}
@@ -96,8 +90,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.node){nodeId=d.node;renderNetwork();document.querySelector('[data-node="'+nodeId+'"]')?.focus()}
  else if(d.time!==undefined){seekVideo(Number(d.time))}
  else if(d.save)toggleSave(d.save);
- else if(d.shareCase)openShare('Belgeler Konuşuyor · '+cases.get(d.shareCase).title,'vaka',d.shareCase);
- else if(d.shareDoc)openShare('Belgeler Konuşuyor · '+docs.get(d.shareDoc).title,'belge',d.shareDoc);
+ else if(d.shareCase)openShare('AltanCore · '+cases.get(d.shareCase).title,'vaka',d.shareCase);
+ else if(d.shareDoc)openShare('AltanCore · '+docs.get(d.shareDoc).title,'belge',d.shareDoc);
  else if(d.compare)openCompare(d.compare);
  else if(d.imageZoom){let img=$('docImage');if(img){let z=Number(img.dataset.zoom||100)+Number(d.imageZoom)*20;z=Math.max(60,Math.min(240,z));img.dataset.zoom=z;img.style.maxWidth='none';img.style.width=z+'%';$('imagePercent').textContent=z+'%'}}
 });
@@ -107,8 +101,13 @@ const params=new URLSearchParams(location.search);if(params.has('vaka')){const i
 
 function originals(d){
  const ids=[[1,2,3,4],[8,9,10,11,7],[25],[28,23,24,26,27],[35,36,37,38],[40,41],[39],[12,13,14,19],[42],[44,45],[15,16,17,18,20],[53,54,51,52],[55],[56],[33],[32,34],[29,30,31],[43],[57,58,59],[46,47,48,49],[43],[5,6,21,22]][Number(d.id.slice(2))-1]
+ if (typeof sourcesMap === 'undefined' || !Array.isArray(sourcesMap[1]) || !Array.isArray(ids)) return '<p class="source-note">Belge ağı şu anda yüklenemedi.</p>';
  const notes=sourcesMap[1].flatMap(([,ts])=>ts.flatMap(t=>t[3]))
+ if (ids.some(n=>!notes[n-1])) return '<p class="source-note">Belge bağlantıları eksik.</p>';
  return '<div class="dialog-docs"><h3>Belge ağında incele</h3>'+ids.map(n=>{const [id,note]=notes[n-1];return '<p><a href="?bag='+id+'#harita" target="_blank" rel="noopener">'+id+' · '+esc(note)+' ↗</a></p>'}).join('')+'</div>'
 }
 
 function chapterIndex(time){for(let i=chapterTimes.length-1;i>=0;i--)if(time>=chapterTimes[i])return i;return -1}
+
+window.AC_CORE.ready("research");
+})();
