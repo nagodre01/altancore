@@ -1,4 +1,4 @@
-# AltanCore · BC01 V13.0.1
+# AltanCore · BC01 V13.1.0
 
 **GitHub Pages — tek yayın altyapısı.** [Canlı site](https://altancore.com/) · [GitHub](https://github.com/nagodre01/altancore)
 
@@ -34,3 +34,10 @@ GitHub Pages statik bir yayın hizmetidir. Ortak ve doğru ziyaret sayısı bir 
 - Sorun olursa doğrulanmış sürüme normal Git revert ile dönün; force push veya DNS değişikliği yapmayın.
 
 GitHub Pages özel HTTP başlıklarını yapılandıran bir sunucu değildir. Kamuya açık dosyaların görünür ve metin katmanlarında kişisel bilgiler yayımlanmadan önce kontrol edilmelidir. V12 kaynakları değiştirilmemiştir; bu işlem yeni karartma denetimi değildir. Yeni hassas dosyaları eklemeden önce ayrıca inceleyin.
+
+
+## V13.1 Analytics & SEO
+
+Analytics is opt-in and **disabled by default**. The site never loads Google tags until a valid owner-provided GA4 measurement ID is configured, analytics is enabled, and a visitor grants explicit consent. The analytics preference expires after 180 days; rejecting and withdrawing consent keep the full site usable. Google Ads and Google Signals are intentionally disabled in the tag. Browser tests exercise the consent paths with a synthetic tag; they do not send real traffic.
+
+Ayrıntılı kurulum ve doğrulama: [docs/ANALYTICS_SEO.md](docs/ANALYTICS_SEO.md). Google Search Console için yalnızca hesap sahibinin verdiği doğrulama etiketi/dosyası kullanılabilir. AltanAI ve gizlilik sayfası noindex olarak kalır; sitemap yalnızca ana yayın sayfasını içerir. DNS ve GitHub Pages ayarları değiştirilmez.

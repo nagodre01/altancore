@@ -80,6 +80,72 @@ try {
    await broken.locator('#shareTop').click();assert(await broken.locator('#shareDialog').isVisible());
    await broken.close();
  }
+ // Exercise the consent flow at the actual production hostname without
+ // contacting it or Google. A synthetic config and mocked Google tag exist only
+ // inside this isolated test context; no real measurement is transmitted.
+ const analyticsContext=await browser.newContext({viewport:{width:390,height:844}});
+ const analyticsPage=await analyticsContext.newPage();
+ const analyticsErrors=[],googleRequests=[],unexpectedRequests=[];
+ analyticsPage.on('pageerror',e=>analyticsErrors.push(e.message));
+ await analyticsContext.route('**/*',async route=>{
+   const u=new URL(route.request().url());
+   if(u.origin==='https://altancore.com'){
+     if(u.pathname==='/analytics-config.js'){
+       return route.fulfill({status:200,contentType:'application/javascript',body:"window.AC_ANALYTICS_CONFIG=Object.freeze({enabled:true,measurementId:'G-TEST123456',consentVersion:1});"});
+     }
+     const response=await route.fetch({url:url+u.pathname+u.search});
+     return route.fulfill({response});
+   }
+   if(u.origin==='https://www.googletagmanager.com'&&u.pathname==='/gtag/js'){
+     googleRequests.push(u.href);
+     return route.fulfill({status:200,contentType:'application/javascript',body:"window.__gaMockLoaded=true;"});
+   }
+   unexpectedRequests.push(u.href);
+   return route.abort();
+ });
+ const privacyUrl='https://altancore.com/?belge=D-01&utm_source=x&utm_medium=social&utm_campaign=bc01_belgesel&secret=never-send-this';
+ await analyticsPage.goto(privacyUrl,{waitUntil:'load'});
+ await analyticsPage.waitForFunction(()=>document.documentElement.dataset.acReady==='base,research,tree');
+ // A deep-link detail is expected; close it to exercise the optional consent panel.
+ if(await analyticsPage.locator('#detailDialog').isVisible())await analyticsPage.locator('#closeDetail').click();
+ await analyticsPage.locator('#ac-cookie-panel').waitFor({state:'visible'});
+ assert.equal(googleRequests.length,0,'No Google tag before consent');
+ assert.equal(await analyticsPage.evaluate(()=>typeof window.gtag),'undefined');
+ await analyticsPage.getByRole('button',{name:'Reddet',exact:true}).click();
+ await analyticsPage.reload({waitUntil:'load'});
+ await analyticsPage.waitForFunction(()=>document.documentElement.dataset.acReady==='base,research,tree');
+ if(await analyticsPage.locator('#detailDialog').isVisible())await analyticsPage.locator('#closeDetail').click();
+ assert.equal(googleRequests.length,0,'Reject persists without Google requests');
+ assert.equal(await analyticsPage.locator('#ac-cookie-panel').isVisible(),false);
+ await analyticsPage.locator('[data-cookie-preferences]').first().click();
+ await analyticsPage.getByRole('button',{name:'Kabul et',exact:true}).click();
+ await analyticsPage.waitForFunction(()=>window.__gaMockLoaded===true);
+ assert.equal(googleRequests.length,1,'Exactly one loaded Google tag after grant');
+ await analyticsPage.locator('#caseGrid [data-case]').first().click();
+ await analyticsPage.locator('#closeDetail').click();
+ await analyticsPage.locator('#search').fill('PRIVATE SEARCH TEST');
+ const queue=await analyticsPage.evaluate(()=>window.dataLayer.map(x=>Array.from(x)));
+ const conf=queue.find(x=>x[0]==='config');
+ assert.equal(conf[1],'G-TEST123456');assert.equal(conf[2].send_page_view,false);
+ assert.equal(conf[2].allow_google_signals,false);assert.equal(conf[2].allow_ad_personalization_signals,false);
+ assert.equal(conf[2].campaign_source,'x');assert.equal(conf[2].campaign_name,'bc01_belgesel');
+ const pageview=queue.filter(x=>x[0]==='event'&&x[1]==='page_view');assert.equal(pageview.length,1);
+ assert.equal(pageview[0][2].page_location,'https://altancore.com/');
+ assert(queue.some(x=>x[0]==='event'&&x[1]==='case_open'));
+ assert(queue.some(x=>x[0]==='event'&&x[1]==='archive_search'));
+ assert(!JSON.stringify(queue).includes('PRIVATE SEARCH TEST')&&!JSON.stringify(queue).includes('never-send-this')&&!JSON.stringify(queue).includes('D-01'),'No private URL or free-form query data in events');
+ await analyticsPage.locator('[data-cookie-preferences]').first().click();
+ await analyticsPage.getByRole('button',{name:'Reddet',exact:true}).click();
+ await analyticsPage.waitForLoadState('load');
+ await analyticsPage.waitForFunction(()=>document.documentElement.dataset.acReady==='base,research,tree'&&typeof window.gtag==='undefined');
+ assert.equal(googleRequests.length,1,'Revoking does not reload Google');
+ await analyticsPage.goto('https://altancore.com/gizlilik/',{waitUntil:'load'});
+ assert(await analyticsPage.getByRole('heading',{name:'Gizlilik ve çerez bilgileri'}).isVisible());
+ assert.equal(googleRequests.length,1,'Privacy page never loads Google');
+ assert.deepEqual(analyticsErrors,[]);
+ assert.deepEqual(unexpectedRequests,[]);
+ await analyticsContext.close();
+ console.log('PASS analytics: mock only; no tag before consent, persistent rejection, opt-in, fixed campaign, sanitized events, revocation, privacy page.');
  assert.deepEqual(errors,[],'Unexpected client-side exceptions');
  assert.deepEqual(externalRequests,[],'Site must operate without external background requests');
  console.log('PASS browser: desktop, 390/320 px mobile, sections, search, share, videos, deep-link, reader, AltanAI, fault injection.');
