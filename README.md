@@ -1,4 +1,4 @@
-# AltanCore · BC01 V13.1.0
+# AltanCore · BC01 V13.1.1
 
 **GitHub Pages — tek yayın altyapısı.** [Canlı site](https://altancore.com/) · [GitHub](https://github.com/nagodre01/altancore)
 

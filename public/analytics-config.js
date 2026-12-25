@@ -1,7 +1,8 @@
-// Public, non-secret configuration. Leave disabled until the owner confirms the
-// GA4 stream, privacy notice, data settings and applicable transfer safeguards.
+// Public GA4 measurement ID; no account credentials are required here.
+// Owner confirmed the correct web stream and disabled enhanced measurement,
+// Google Signals and ad personalization. Visitor consent is still mandatory.
 window.AC_ANALYTICS_CONFIG=Object.freeze({
-  enabled:false,
-  measurementId:'',
+  enabled:true,
+  measurementId:'G-F3JE1NK118',
   consentVersion:1
 });

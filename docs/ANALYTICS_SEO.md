@@ -1,8 +1,8 @@
-# AltanCore V13.1.0 — Analytics & SEO kurulum notu
+# AltanCore V13.1.1 — Analytics & SEO kurulum notu
 
 ## Hesap bağlantısı ve güvenli etkinleştirme
 
-Bu sürüm, Google Analytics 4 ve Search Console için teknik altyapıyı hazırlar. Hizmetlerin aktif olduğu, hesap sahibi tarafından sağlanan kimlikler ve gerçek Google paneli doğrulaması yapılmadan ileri sürülmemelidir.
+Bu sürüm, web akışı sahibi tarafından sağlanan GA4 ölçüm kimliği ile izinli analitiği etkinleştirir. Hesap sahibi doğru veri akışını ve gelişmiş ölçüm, Google Signals ve reklam kişiselleştirme ayarlarının kapalı olduğunu onaylamıştır. Gerçek zamanlı GA4 raporunda veri alımı ve Search Console mülk doğrulaması ayrıca tamamlanmalıdır. GTM kapsayıcısı eklenmemiştir; site yalnızca doğrudan, onaya bağlı GA4 etiketi kullanır.
 
 ### Analytics
 

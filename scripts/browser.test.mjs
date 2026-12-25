@@ -81,8 +81,12 @@ try {
    await broken.close();
  }
  // Exercise the consent flow at the actual production hostname without
- // contacting it or Google. A synthetic config and mocked Google tag exist only
- // inside this isolated test context; no real measurement is transmitted.
+ // contacting it or Google. The production config is exercised when enabled;
+ // the fallback synthetic config and mocked Google tag never transmit real data.
+ const configSource=fs.readFileSync('public/analytics-config.js','utf8');
+ const configuredId=configSource.match(/measurementId:\s*'([^']*)'/)?.[1];
+ const configEnabled=/enabled:\s*true/.test(configSource);
+ const expectedId=configEnabled?configuredId:'G-TEST123456';
  const analyticsContext=await browser.newContext({viewport:{width:390,height:844}});
  const analyticsPage=await analyticsContext.newPage();
  const analyticsErrors=[],googleRequests=[],unexpectedRequests=[];
@@ -90,7 +94,7 @@ try {
  await analyticsContext.route('**/*',async route=>{
    const u=new URL(route.request().url());
    if(u.origin==='https://altancore.com'){
-     if(u.pathname==='/analytics-config.js'){
+     if(u.pathname==='/analytics-config.js'&&!configEnabled){
        return route.fulfill({status:200,contentType:'application/javascript',body:"window.AC_ANALYTICS_CONFIG=Object.freeze({enabled:true,measurementId:'G-TEST123456',consentVersion:1});"});
      }
      const response=await route.fetch({url:url+u.pathname+u.search});
@@ -121,12 +125,13 @@ try {
  await analyticsPage.getByRole('button',{name:'Kabul et',exact:true}).click();
  await analyticsPage.waitForFunction(()=>window.__gaMockLoaded===true);
  assert.equal(googleRequests.length,1,'Exactly one loaded Google tag after grant');
+ assert.equal(new URL(googleRequests[0]).searchParams.get('id'),expectedId,'Only the configured GA4 tag may load');
  await analyticsPage.locator('#caseGrid [data-case]').first().click();
  await analyticsPage.locator('#closeDetail').click();
  await analyticsPage.locator('#search').fill('PRIVATE SEARCH TEST');
  const queue=await analyticsPage.evaluate(()=>window.dataLayer.map(x=>Array.from(x)));
  const conf=queue.find(x=>x[0]==='config');
- assert.equal(conf[1],'G-TEST123456');assert.equal(conf[2].send_page_view,false);
+ assert.equal(conf[1],expectedId);assert.equal(conf[2].send_page_view,false);
  assert.equal(conf[2].allow_google_signals,false);assert.equal(conf[2].allow_ad_personalization_signals,false);
  assert.equal(conf[2].campaign_source,'x');assert.equal(conf[2].campaign_name,'bc01_belgesel');
  const pageview=queue.filter(x=>x[0]==='event'&&x[1]==='page_view');assert.equal(pageview.length,1);
