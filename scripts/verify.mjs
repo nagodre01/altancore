@@ -54,7 +54,10 @@ assert.equal(refs.length,rel.source_links);assert.equal(new Set(refs.map(x=>x[0]
 let pages=0;
 for(const [k,n] of Object.entries(pageMap))for(let i=1;i<=n;i++){pages++;assert(fileMap['sayfa/'+k+'-'+i+'.jpg'],'Missing preview '+k+'-'+i)}
 const html=fs.readFileSync(path.join(pub,'index.html'),'utf8');
-const scripts=[...html.matchAll(/<script\s+defer\s+src="([^"?]+)\?v=13\.1\.0"/g)].map(m=>m[1]);
+assert.equal(json(path.join(root,"package.json")).version,rel.release,"Package/release version mismatch");
+const scriptMatches=[...html.matchAll(/<script\s+defer\s+src="([^"?]+)\?v=([^"]+)"/g)];
+assert(scriptMatches.every(m=>m[2]===rel.release),"Script cache version mismatch");
+const scripts=scriptMatches.map(m=>m[1]);
 assert.deepEqual(scripts,['data/investigation.js','data/pages.js','data/map.js','base.js','reader.js','app.js','tree.js','analytics-config.js','analytics.js'],'Script order or version invalid');
 assert(html.includes('href="altanai/"')&&html.includes('AltanCore'));
 assert(html.includes('rel="canonical" href="https://altancore.com/"'));

@@ -1,19 +1,19 @@
 {
-  "release": "13.1.0",
+  "release": "13.1.1",
   "total_files": 365,
-  "total_bytes": 147062861,
+  "total_bytes": 147062934,
   "files": {
     "404.html": {
       "bytes": 894,
-      "sha256": "4689cc9adb4bbb1db99872caae32d93349514e590b65ca5189a55670219c3dc1"
+      "sha256": "8188fdbf1a4e4bfa355f58a3f51a688f66b20ae7dd098c58ebea613ac7f929cc"
     },
     "altanai/index.html": {
       "bytes": 2174,
-      "sha256": "90d5517ceac06324664e71be77ae4de632dce18246d8956517b3ce37520c3a2f"
+      "sha256": "37d262fb0f5a779b2bd86e73308a1a01a8f4371e429bb403bf2b623ee658ac24"
     },
     "analytics-config.js": {
-      "bytes": 265,
-      "sha256": "02ff27a3fdbbc8b1d165241ed032ce2a9c921ab96487b3337c2a8fd477f1484c"
+      "bytes": 341,
+      "sha256": "13f876248c32ac29df379d955e2a491a1e21d48d2dbfdbd12510334a96899d0e"
     },
     "analytics.css": {
       "bytes": 1850,
@@ -100,12 +100,12 @@
       "sha256": "1b4ca31f67d0ee7b38cac1e8ad4eb2f6b49717d31cb1962be6811db40e533415"
     },
     "gizlilik/index.html": {
-      "bytes": 3648,
-      "sha256": "a4ef8d8ffe3df19ddf8eb9238d1d6271b6e29f2fd0cea8f42f7c93a45068bac4"
+      "bytes": 3615,
+      "sha256": "66f2ec4d669664f2a5ab84b9706873e13453cd8fd8752057a7d72974b1a12458"
     },
     "index.html": {
       "bytes": 16700,
-      "sha256": "f91b7d276d6a9fd1b2be909f34c0dac9821558149677baa0faa6c71ed4634f32"
+      "sha256": "bed12e42c5f6228c0a97dd8c51138a61aa067d9ac7ed3561218a9d390d744da9"
     },
     "ozel/0.pdf": {
       "bytes": 727421,
@@ -236,8 +236,8 @@
       "sha256": "7d75a966bc468e5f7b5db7b0303abded5c4f43f2ab12235e7d9038fba3efc1f6"
     },
     "release.json": {
-      "bytes": 339,
-      "sha256": "dc945d3a44d00f4a4cd5aa7d1fb394fc3fa5fb29690c4fb3575649707576855a"
+      "bytes": 369,
+      "sha256": "3c4808af9f3a540663c784f95200b9ae8af7c29a7fb2c3f95cb293d0b9d5934f"
     },
     "robots.txt": {
       "bytes": 66,
