@@ -1,0 +1,80 @@
+/* AltanCore identity — graphite, warm gold, a central core in an open orbit. */
+:root{--ac-gold:#e4bd7e;--ac-deep:#102229;--ac-light:#f7f7ee}
+.ac-brand{display:inline-flex;align-items:center;gap:11px;white-space:nowrap;color:var(--ac-light);text-decoration:none}
+.ac-emblem{position:relative;display:inline-block;width:46px;height:46px;background:var(--ac-gold);color:var(--ac-deep);border-radius:13px;flex:none;box-shadow:inset 0 0 0 1px #f5d69b6b;isolation:isolate;overflow:hidden;vertical-align:middle}
+.ac-orbit{position:absolute;inset:13%;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;transform:rotate(-38deg)}
+.ac-a{position:absolute;inset:25% 29% 21%;background:currentColor;clip-path:polygon(44% 0,56% 0,100% 100%,80% 100%,50% 27%,20% 100%,0 100%);}
+.ac-core{position:absolute;left:44%;top:58%;width:12%;height:12%;background:currentColor;border-radius:50%;}
+.ac-wordmark{font-weight:750;font-size:1.36rem;letter-spacing:-.046em;line-height:1;color:inherit}
+.ac-wordmark span{color:var(--ac-gold);font-weight:700}
+.topbar .ac-brand{min-width:max-content}
+.topbar .social-altanai{border-color:#e4bd7e80;color:var(--ac-gold);gap:7px}
+.topbar .social-altanai:hover{background:#e4bd7e18;border-color:var(--ac-gold)}
+.ac-mini{width:23px;height:23px;border-radius:6px;box-shadow:none}
+.ac-mini .ac-orbit{border-width:1.3px}
+.ac-ai-name{color:#fff;font-weight:700;letter-spacing:-.02em}
+.ac-ai-name span{color:var(--ac-gold)}
+.share-mini{display:none}
+.ac-release{display:block;margin-top:4px;font-size:.7rem;color:inherit;opacity:.8}
+.ac-load-status,.ac-nojs{background:#fff0d5;color:#4c3218;border-bottom:1px solid #bd945b;padding:12px clamp(16px,4vw,48px);font-size:.92rem}
+.ac-load-status[hidden]{display:none}
+.ac-section-error{border:1px dashed #bd945b;border-radius:10px;padding:18px;color:inherit;margin:12px 0}
+bc-reader .media-preview{width:100%;max-height:70vh;display:block;background:#0b1820}
+bc-reader .media-only{padding:10px;background:#102229;border-radius:8px}
+@media(min-width:1181px){.topbar nav{gap:clamp(13px,1.45vw,28px)}}
+@media(max-width:1180px){
+ .topbar{height:70px;gap:12px}
+ .topbar nav{display:none;position:absolute;top:70px;left:0;right:0;background:#102229;flex-direction:column;align-items:stretch;padding:16px 24px;gap:4px;box-shadow:0 10px 20px #0004}
+ .topbar nav.open{display:flex}
+ .topbar nav a{padding:8px 5px}
+ .mobile-menu{display:inline-flex}
+}
+@media(max-width:740px){
+ .topbar .ac-wordmark{font-size:1.16rem}
+ .topbar .ac-emblem{width:38px;height:38px;border-radius:10px}
+ .topbar .ac-mini{width:23px;height:23px;border-radius:6px}
+ .topbar .ac-ai-name{display:none}
+ .topbar .social-link{padding:6px;min-width:34px}
+ .topbar .social-altanai{padding:5px}
+}
+@media(max-width:520px){
+ .topbar{padding-inline:9px;height:62px;gap:6px}
+ .topbar nav{top:62px}
+ .topbar .ac-brand{gap:6px}
+ .topbar .ac-emblem{width:33px;height:33px;border-radius:9px}
+ .topbar .ac-wordmark{font-size:1.04rem}
+ .topbar .ac-mini{width:20px;height:20px;border-radius:5px}
+ .topbar .icon-btn{display:inline-flex;align-items:center;justify-content:center;min-width:28px;min-height:33px;padding:4px;font-size:.77rem}
+ .topbar .social-link{min-width:29px;min-height:33px}
+ .top-actions{gap:3px}
+ .share-label{display:none}
+ .share-mini{display:inline;font-size:1.06rem;line-height:1}
+ .topbar .mobile-menu{padding-inline:5px}
+}
+@media(max-width:350px){
+ .topbar{gap:3px;padding-inline:5px}
+ .topbar .ac-brand{gap:4px}
+ .topbar .ac-wordmark{font-size:.93rem}
+ .topbar .ac-emblem{width:29px;height:29px}
+ .topbar .ac-mini{width:19px;height:19px;border-radius:5px}
+ .top-actions{gap:2px}
+ .topbar .icon-btn{min-width:26px;padding:3px}
+}
+.ac-standalone{margin:0;min-height:100vh;min-height:100svh;background:#102229;color:#f2f4ec;display:grid;grid-template-rows:auto 1fr auto;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.ac-page-head{width:min(1120px,calc(100% - 40px));margin:auto;padding:25px 0;display:flex;align-items:center;justify-content:space-between;gap:14px;border-bottom:1px solid #ffffff24}
+.ac-page-head a,.ac-standalone a{color:inherit;text-decoration:none}
+.ac-page-head .ac-back{color:var(--ac-gold);font-size:.92rem}
+.ac-coming{display:grid;place-items:center;padding:46px 20px;text-align:center}
+.ac-coming-inner{width:min(600px,100%)}
+.ac-coming-inner .ac-emblem{width:100px;height:100px;border-radius:27px;margin-bottom:24px}
+.ac-coming-inner .ac-orbit{border-width:4px}
+.ac-coming h1{font-size:clamp(3rem,10vw,5.4rem);letter-spacing:-.058em;margin:0;line-height:1.05}
+.ac-coming h1 span{color:var(--ac-gold)}
+.ac-coming h2{font-size:clamp(1.4rem,5vw,2rem);font-weight:650;margin:16px 0 9px}
+.ac-coming p{color:#c6d4d1;max-width:480px;margin:0 auto 30px;line-height:1.6}
+.ac-coming .ac-return{display:inline-flex;gap:8px;border-radius:9px;padding:13px 18px;background:var(--ac-gold);color:var(--ac-deep);font-weight:700}
+.ac-coming .ac-return:hover{background:#f1d39c}
+.ac-page-foot{width:min(1120px,calc(100% - 40px));margin:auto;padding:16px 0;color:#b7c6c3;border-top:1px solid #ffffff24;font-size:.8rem;text-align:center}
+.ac-standalone a:focus-visible,.ac-brand:focus-visible,.social-altanai:focus-visible{outline:3px solid var(--ac-gold);outline-offset:4px}
+
+.ac-standalone,.ac-standalone *,.ac-standalone *::before,.ac-standalone *::after{box-sizing:border-box}
