@@ -1,7 +1,7 @@
 {
-  "release": "13.1.1",
-  "total_files": 365,
-  "total_bytes": 147062934,
+  "release": "14.0.0",
+  "total_files": 368,
+  "total_bytes": 148470650,
   "files": {
     "404.html": {
       "bytes": 894,
@@ -20,8 +20,8 @@
       "sha256": "deb713a3f32bc704befc8821e2e01819ea3757ed156daa10eedfec90d1bffa31"
     },
     "analytics.js": {
-      "bytes": 10955,
-      "sha256": "8bacaa0aab473d2eb6573477b989fbda1d5e9bb74128e1aa9324009cc237b9cf"
+      "bytes": 10995,
+      "sha256": "9eed7bb3de55aa00d6b8f135550ab35fd01c10c900cd6cd811ca57c53e892bd1"
     },
     "app.js": {
       "bytes": 20587,
@@ -67,6 +67,18 @@
       "bytes": 5244322,
       "sha256": "d4b25e895b192c0d8bc903ef13d2fb57a0f1ae5c89b4eca1812b9ad0f43e1e03"
     },
+    "assets/lk-v14.mp4": {
+      "bytes": 1389705,
+      "sha256": "d950d5562e832861fe8957e4efea696bdfa28b70020ec46bd59c64931e695422"
+    },
+    "assets/lk-v14.vtt": {
+      "bytes": 430,
+      "sha256": "b6fa1bf8856bae692fbe354a6238597d26afb4c7c50e21e2f65a884d19758ace"
+    },
+    "assets/lk-v14.webp": {
+      "bytes": 15008,
+      "sha256": "3eab052fc5b141894b7b42c21eb6ecec466f9bda41040243b80ac75c5572d175"
+    },
     "assets/share-cover.jpg": {
       "bytes": 92558,
       "sha256": "1381462a25a790e092f85b17370be0e91860d0cef1525ba307a97c097b56cb8c"
@@ -76,8 +88,8 @@
       "sha256": "7472c6e295cf87bfb3c41cb744945466f41b107ddf281bfd4fed766287e4d05f"
     },
     "base.js": {
-      "bytes": 4198,
-      "sha256": "5f4b19423cb70d2b45327418fabdf3fc79540d3f2496e8dcb2a65acfdcb18e23"
+      "bytes": 4948,
+      "sha256": "7787b33666304dd65c4f5516ff48937e9796f6c382e8231082b540c78d964434"
     },
     "brand.css": {
       "bytes": 5371,
@@ -104,8 +116,8 @@
       "sha256": "66f2ec4d669664f2a5ab84b9706873e13453cd8fd8752057a7d72974b1a12458"
     },
     "index.html": {
-      "bytes": 16700,
-      "sha256": "bed12e42c5f6228c0a97dd8c51138a61aa067d9ac7ed3561218a9d390d744da9"
+      "bytes": 17093,
+      "sha256": "e816e7e069f870cae1319e21ee28802c362a2cdebb9d19620e104ebc31c4ee47"
     },
     "ozel/0.pdf": {
       "bytes": 727421,
@@ -237,7 +249,7 @@
     },
     "release.json": {
       "bytes": 369,
-      "sha256": "3c4808af9f3a540663c784f95200b9ae8af7c29a7fb2c3f95cb293d0b9d5934f"
+      "sha256": "121f748d84f71fdc3f6283435f06e9e89b461948652e899ee708b8ad4afc74d5"
     },
     "robots.txt": {
       "bytes": 66,
@@ -1456,8 +1468,8 @@
       "sha256": "86b2ebff3e7e0cd0b774e6e8a3474ccbeeb5d51c46c9c415a3deca6bacd6650e"
     },
     "style.css": {
-      "bytes": 28336,
-      "sha256": "5f117fe873b24c2c75859083d67f72db2ef533c5daab0bad61d7d3427c2f3c54"
+      "bytes": 29726,
+      "sha256": "0c6133f46f47bdd49c931ecd3117eb072710dbd112723d552b8024d3bcb78085"
     },
     "tree.js": {
       "bytes": 2443,

@@ -59,7 +59,7 @@
     if(!active||preference!=='granted'||!eventNames.has(name)||privacySignal())return;
     const safe={page_location:canonicalLocation(),page_title:location.pathname.startsWith('/altanai')?'AltanAI':'AltanCore',page_referrer:referrer()};
     if(sections.has(params.section))safe.section=params.section;
-    if(['chronology','comic','other'].includes(params.media))safe.media=params.media;
+    if(['chronology','comic','welcome','other'].includes(params.media))safe.media=params.media;
     if([25,50,75].includes(params.percent))safe.percent=params.percent;
     try{window.gtag('event',name,safe);}catch{}
   }
@@ -118,7 +118,7 @@
     panel.hidden=false;
     if(focus)panel.querySelector('[data-consent-reject]').focus({preventScroll:true});
   }
-  function media(v){return v.id==='film'?'chronology':v.closest('.source-details')?'comic':'other';}
+  function media(v){return v.id==='lk-welcome'?'welcome':v.id==='film'?'chronology':v.closest('.source-details')?'comic':'other';}
   function videoState(v){
     if(!videoStates.has(v))videoStates.set(v,{started:false,last:null,watched:0,percent:new Set(),completed:false});
     return videoStates.get(v);

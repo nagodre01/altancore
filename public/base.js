@@ -91,3 +91,24 @@
   updateProgress();
   ready('base');
 })();
+
+(() => {
+  const v=document.getElementById('lk-welcome');
+  if (!v) return;
+  const button=document.querySelector('.lk-btn');
+  const label=button.querySelector('span');
+  button.hidden=false;
+  v.controls=false;
+  const sync=()=>{
+    button.classList.toggle('playing',!v.paused);
+    label.textContent=v.ended?'Tekrar dinle':!v.paused?'Duraklat':v.currentTime?'Devam et':'Beni dinle';
+    if (v.ended) v.controls=false;
+  };
+  function start(){
+    v.controls=true;
+    v.play().catch(()=>{sync();label.textContent='Tekrar dene';});
+  }
+  button.addEventListener('click',()=>v.paused?start():v.pause());
+  v.addEventListener('click',()=>{if(!v.controls) start();});
+  for(const evt of ['play','pause','ended']) v.addEventListener(evt,sync);
+})();

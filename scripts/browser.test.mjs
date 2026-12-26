@@ -17,6 +17,26 @@ try {
  page.on('pageerror',e=>errors.push(e.message));
  await page.goto(url+'/',{waitUntil:'load'});
  await page.waitForFunction(()=>document.documentElement.dataset.acReady==='base,research,tree');
+ async function checkWelcome(tab){
+   const button=tab.locator('.lk-btn'), video=tab.locator('#lk-welcome');
+   const bounds=await video.boundingBox();
+   assert(bounds && bounds.x>=0 && bounds.x+bounds.width<=tab.viewportSize().width+1);
+   assert(await video.evaluate(v=>v.paused));
+   await button.click();
+   await tab.waitForFunction(()=>document.getElementById('lk-welcome').currentTime>0.3);
+   assert(Math.abs(await video.evaluate(v=>v.duration)-15)<0.1);
+   await tab.waitForFunction(()=>document.querySelector('#lk-welcome track').readyState===2);
+   await button.click();
+   assert(await video.evaluate(v=>v.paused));
+   await video.evaluate(v=>v.currentTime=14.6);
+   await button.click();
+   await tab.waitForFunction(()=>document.getElementById('lk-welcome').ended);
+   await button.click();
+   await tab.waitForFunction(()=>document.getElementById('lk-welcome').currentTime<2);
+   await video.evaluate(v=>v.pause());
+   await tab.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+ }
+ await checkWelcome(page);
  assert.equal(await page.locator('#yearTabs [role=tab]').count(),6);
  assert.equal(await page.locator('#caseGrid .case-card').count(),6);
  await page.locator('#moreCases').click();assert.equal(await page.locator('#caseGrid .case-card').count(),9);
@@ -60,6 +80,7 @@ try {
    mobile.on('pageerror',e=>errors.push(e.message));
    await mobile.goto(url+'/',{waitUntil:'load'});
    await mobile.waitForFunction(()=>document.documentElement.dataset.acReady==='base,research,tree');
+   await checkWelcome(mobile);
    assert(await mobile.locator('.social-altanai').isVisible());
    const dimensions=await mobile.locator('.topbar').evaluate(e=>({scroll:e.scrollWidth,client:e.clientWidth}));
    assert(dimensions.scroll<=dimensions.client+1,'Header overflows at '+width+'px');

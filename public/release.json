@@ -1,9 +1,9 @@
 {
   "site": "AltanCore",
   "project": "Belgeler Konuşuyor",
-  "release": "13.1.1",
+  "release": "14.0.0",
   "source": "BC01 V12",
-  "release_date": "2026-12-25",
+  "release_date": "2026-12-26",
   "scenes": 6,
   "cases": 9,
   "documents": 22,
