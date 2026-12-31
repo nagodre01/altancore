@@ -2,7 +2,7 @@
   "release": "9.2",
   "archive": "14.0.0",
   "total_files": 402,
-  "total_bytes": 246648075,
+  "total_bytes": 246648383,
   "files": {
     "404.html": {
       "bytes": 894,
@@ -93,12 +93,12 @@
       "sha256": "7472c6e295cf87bfb3c41cb744945466f41b107ddf281bfd4fed766287e4d05f"
     },
     "base.js": {
-      "bytes": 4948,
-      "sha256": "7787b33666304dd65c4f5516ff48937e9796f6c382e8231082b540c78d964434"
+      "bytes": 4942,
+      "sha256": "19dfed169e6031d805292a3a9328fdec91e39a7f0867102956af556ab643cc81"
     },
     "belgeler/balcali/index.html": {
-      "bytes": 18535,
-      "sha256": "089065408db66e7fa4501782fd6232440e8711efad5c56bac1dfe2a8f0fe017c"
+      "bytes": 18631,
+      "sha256": "9454c0a9094e28f7c59b85292574a8ee46ee5594202cb4b7d3f1893ca84f1ef7"
     },
     "belgeler/index.html": {
       "bytes": 410,
@@ -137,8 +137,8 @@
       "sha256": "12765af68bf72ce3254aeac703ef7727c662bb67338f2efb61f8a9fb1c8071ce"
     },
     "index.html": {
-      "bytes": 1884856,
-      "sha256": "4107ffb71833a643fb1928f7d9c0147c7d683c719f267c33219aa27019cf1f02"
+      "bytes": 1885074,
+      "sha256": "1e12760c7264fc0f8986beec2ad9791dabc9583fe78938c8e34f4d89d0a4ef4e"
     },
     "media/ai.mp4": {
       "bytes": 7938602,

@@ -82,7 +82,7 @@
       notify('Bağlantıyı seçip elle kopyalayabilirsiniz');
     }
   };
-  $('shareTop').onclick=()=>openShare('Çukurova Üniversitesi: kamu zararı ve yolsuzluk iddiaları, 2017–2026 | AltanCore');
+  $('shareTop').onclick=()=>openShare('AltanCore — Erdoğan Altan | Araştırma, Süreç Analizi ve Yerel Yapay Zekâ');
   // Unhandled runtime errors cannot silently leave all content blank.
   addEventListener('load',()=>{
     if(!received.has('research'))unavailable('Araştırma bölümleri başlatılamadı.',['timelineBody','caseGrid','chapterList','networkNodes','docGrid']);
