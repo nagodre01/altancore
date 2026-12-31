@@ -38,6 +38,7 @@
   function canonicalLocation(){
     // Deep-link IDs, free-text queries, arbitrary UTM values and anchors never
     // enter our event parameters. Only the selected page and fixed campaign IDs.
+    if(location.pathname.startsWith('/belgeler/'))return 'https://altancore.com/belgeler/balcali/';
     return 'https://altancore.com/'+(location.pathname.startsWith('/altanai')?'altanai/':'');
   }
   function referrer(){

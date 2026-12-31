@@ -7,8 +7,11 @@ customElements.define('bc-reader',class extends HTMLElement{
  connectedCallback(){
   let url;
   try{
-    url=new URL(this.dataset.url,location.href);
-    if(url.origin!==location.origin || !(/^\/(ozel\/|assets\/evidence\/)/.test(url.pathname)||url.pathname==='/assets/kronoloji.mp4'))throw Error('invalid source');
+    const root=new URL('../../',location.href)
+    url=new URL(this.dataset.url,root)
+    const path='/'+url.pathname.slice(root.pathname.length)
+    if(!url.pathname.startsWith(root.pathname))throw Error('invalid path')
+    if(url.origin!==location.origin || !(/^\/(ozel\/|assets\/evidence\/)/.test(path)||path==='/assets/kronoloji.mp4'))throw Error('invalid source');
   }catch{
     this.textContent='Kaynak bağlantısı geçerli değil.';return;
   }
@@ -18,7 +21,7 @@ customElements.define('bc-reader',class extends HTMLElement{
   const pageMap=typeof lengths==='object' && lengths!==null?lengths:{};
   const count=Number.isInteger(pageMap[key]) && pageMap[key]>0?pageMap[key]:1;
   const previewAvailable=isPdf && Number.isInteger(pageMap[key]);
-  const plain=url.origin+url.pathname+url.search;
+  const plain=url.href.split('#')[0];
   let page=Number(url.hash.split('#page=')[1])||1,z=100,request=0;
   const links='<div class="reader-links"><a class="open-original" target="_blank" rel="noopener noreferrer">Kaynağı yeni sekmede aç</a><a class="download-original" download>Kaynağı indir</a></div>';
   const initLinks=()=>{
@@ -44,7 +47,7 @@ customElements.define('bc-reader',class extends HTMLElement{
   function zoom(n){z=Math.min(300,Math.max(100,n));img.style.width=z+'%';reset.textContent=z+'%';minus.disabled=z===100;plus.disabled=z===300}
   const show=n=>{
     page=Math.max(1,Math.min(count,Math.round(n)||1));input.value=page;prev.disabled=page===1;next.disabled=page===count;
-    const seq=++request,src=previewAvailable?'sayfa/'+key+'-'+page+'.jpg':plain;
+    const seq=++request,src=previewAvailable?'../../sayfa/'+key+'-'+page+'.jpg':plain;
     this.dataset.state='loading';paper.setAttribute('aria-busy','true');status.hidden=false;status.textContent='Belge yükleniyor…';img.hidden=true;
     img.alt=name+' · Sayfa '+page;
     const ready=()=>{if(seq!==request||!img.complete||!img.naturalWidth)return;this.dataset.state='ready';paper.setAttribute('aria-busy','false');status.hidden=true;img.hidden=false};
