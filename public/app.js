@@ -119,3 +119,15 @@ function chapterIndex(time){for(let i=chapterTimes.length-1;i>=0;i--)if(time>=ch
 document.querySelector('details.lk').addEventListener('toggle',e=>{if(!e.target.open)$('lk-welcome').pause()})
 window.AC_CORE.ready("research");
 })();
+
+// Media play events do not bubble. Capture them across all archive players.
+document.addEventListener('play', ({target}) => {
+  if (!(target instanceof HTMLVideoElement) || target.paused) return;
+  for (const video of document.querySelectorAll('video')) {
+    if (video !== target && !video.paused) video.pause();
+  }
+}, true);
+document.addEventListener('toggle', ({target}) => {
+  if (target instanceof HTMLDetailsElement && !target.open)
+    target.querySelectorAll('video').forEach(video => video.pause());
+}, true);

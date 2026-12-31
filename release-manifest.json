@@ -2,7 +2,7 @@
   "release": "9.2",
   "archive": "14.0.0",
   "total_files": 400,
-  "total_bytes": 246648745,
+  "total_bytes": 246647903,
   "files": {
     "404.html": {
       "bytes": 894,
@@ -25,8 +25,8 @@
       "sha256": "ac9fa50b090dfcb11e51e2427c9300335da03f854fe00809a3c25484dfb9e681"
     },
     "app.js": {
-      "bytes": 21879,
-      "sha256": "12bf540a0517f59fa75fc5ac2448608797e124a7c180567d26053d73d9fa562f"
+      "bytes": 22401,
+      "sha256": "eb29136ac51018bf391bea3dec10ec25eb90bd9e580b2808c9478577597a48a6"
     },
     "assets/altancore-icon.png": {
       "bytes": 14107,
@@ -93,8 +93,8 @@
       "sha256": "7787b33666304dd65c4f5516ff48937e9796f6c382e8231082b540c78d964434"
     },
     "belgeler/balcali/index.html": {
-      "bytes": 18534,
-      "sha256": "f55bf63a376a983aff6af3b54fd830da902420f6466e94fc4996141acbdcb598"
+      "bytes": 18535,
+      "sha256": "089065408db66e7fa4501782fd6232440e8711efad5c56bac1dfe2a8f0fe017c"
     },
     "belgeler/index.html": {
       "bytes": 410,
@@ -129,8 +129,8 @@
       "sha256": "777e30ff46a6dfc74663d3c203d33505a2297de7369d883d47e6246781121cc7"
     },
     "index.html": {
-      "bytes": 1886187,
-      "sha256": "23c67d931a646dcd1b5b7e2f0a835981b5deec29ae0d7b2998e58776cb3cde00"
+      "bytes": 1884822,
+      "sha256": "239da29991e66aaa47621e31e51a218ca94155a370cefb32d19993101d2ac5b3"
     },
     "media/ai.mp4": {
       "bytes": 7938602,
