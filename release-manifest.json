@@ -1,12 +1,16 @@
 {
   "release": "9.2",
   "archive": "14.0.0",
-  "total_files": 400,
-  "total_bytes": 246647937,
+  "total_files": 402,
+  "total_bytes": 246648075,
   "files": {
     "404.html": {
       "bytes": 894,
       "sha256": "8188fdbf1a4e4bfa355f58a3f51a688f66b20ae7dd098c58ebea613ac7f929cc"
+    },
+    "BingSiteAuth.xml": {
+      "bytes": 85,
+      "sha256": "2a6bc6dcbff170a6d65e58ae9c0f44603ee95d51cb318a6fbcc22c253ea596ca"
     },
     "altanai/index.html": {
       "bytes": 436,
@@ -127,6 +131,10 @@
     "gizlilik/index.html": {
       "bytes": 3637,
       "sha256": "777e30ff46a6dfc74663d3c203d33505a2297de7369d883d47e6246781121cc7"
+    },
+    "googleea0764f861582bec.html": {
+      "bytes": 53,
+      "sha256": "12765af68bf72ce3254aeac703ef7727c662bb67338f2efb61f8a9fb1c8071ce"
     },
     "index.html": {
       "bytes": 1884856,
