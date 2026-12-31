@@ -2,7 +2,7 @@
   "release": "9.2",
   "archive": "14.0.0",
   "total_files": 400,
-  "total_bytes": 246647903,
+  "total_bytes": 246647937,
   "files": {
     "404.html": {
       "bytes": 894,
@@ -129,8 +129,8 @@
       "sha256": "777e30ff46a6dfc74663d3c203d33505a2297de7369d883d47e6246781121cc7"
     },
     "index.html": {
-      "bytes": 1884822,
-      "sha256": "239da29991e66aaa47621e31e51a218ca94155a370cefb32d19993101d2ac5b3"
+      "bytes": 1884856,
+      "sha256": "4107ffb71833a643fb1928f7d9c0147c7d683c719f267c33219aa27019cf1f02"
     },
     "media/ai.mp4": {
       "bytes": 7938602,
