@@ -7,7 +7,7 @@ const server=http.createServer((req,res)=>{
  const size=fs.statSync(f).size
  const range=req.headers.range?.match(/^bytes=(\d+)-(\d*)$/)
  const start=range?Number(range[1]):0,end=Math.min(size-1,Number(range?.[2]||size-1))
- const type={js:'text/javascript',html:'text/html',css:'text/css',png:'image/png',jpg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',vtt:'text/vtt',pdf:'application/pdf'}[f.split('.').pop()]
+ const type={js:'text/javascript',html:'text/html',css:'text/css',png:'image/png',jpg:'image/jpeg',webp:'image/webp',mp4:'video/mp4',vtt:'text/vtt',pdf:'application/pdf',woff:'font/woff',txt:'text/plain'}[f.split('.').pop()]
  res.setHeader('Content-Type',type||'application/octet-stream');res.setHeader('Accept-Ranges','bytes')
  if(range)res.setHeader('Content-Range','bytes '+start+'-'+end+'/'+size)
  res.setHeader('Content-Length',end-start+1);res.writeHead(range?206:200)
@@ -90,6 +90,25 @@ async function test(){
   await p.click('a[href*="kesit="]');await pair()
   console.log('offline comparison OK')
  }
+ // V10.1: verify all seven additional permanent reading pages at each viewport.
+ for(const u of ['laboratuvar/','arastirmalar/','teknoloji/altan-ai/','belgeler/balcali/kronoloji/','belgeler/balcali/karsilastirma/','belgeler/balcali/kaynaklar/','belgeler/balcali/belge-agi/']){
+  await go(u); await p.waitForSelector('main h2')
+  assert.equal(await p.locator('main a[download]').count(),2)
+  await fit()
+ }
+ await go('')
+ if(width<=760)await p.click('#menu')
+ await p.click('#researchNav')
+ await p.waitForURL('**/arastirmalar/index.html')
+ await p.click('a:has-text("English overview")')
+ await p.waitForFunction(()=>document.documentElement.lang==='en')
+ await p.reload({waitUntil:'domcontentloaded'})
+ assert.equal(await p.locator('html').getAttribute('lang'),'en')
+ await p.click('#tr');assert.equal(await p.locator('html').getAttribute('lang'),'tr')
+ await p.click('.projects [data-panel=ai]');await p.waitForSelector('.ac-reading a')
+ await p.click('.ac-reading a');await p.waitForURL('**/teknoloji/altan-ai/index.html')
+ await fit()
+ console.log(width,'V10.1 reading pages, navigation, language persistence OK')
  assert.deepEqual(errors,[]);await p.close()
  }
  }finally{await b.close()}
