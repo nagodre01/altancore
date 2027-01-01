@@ -1,0 +1,24 @@
+AltanCore  ·  https://altancore.com/teknoloji/altan-ai/
+
+AltanCore
+TEKNOLOJİ  /  GELİŞTİRME PROJESİ
+ALTAN AI
+Kendi bilgisayarımda, kendi verilerimle, kendi yapay zekâmı geliştirebilir miyim?
+
+Bu sorunun peşinden giderken Türkçe mimariyi ve veri besleme yöntemlerini güçlendirdim. Böylece kapalı devre çalışan kişisel yapay zekâm ALTAN AI ortaya çıktı. Çalışmalar devam ediyor :)
+
+01
+ALTAN AI nasıl ortaya çıktı?
+Mevcut bilgisayarımda hangi modellerle Türkçe çalışabileceğimi merak ettim. Önce aynı soruları farklı modellere yönelttim.
+
+02
+Bugüne kadar neleri denedim?
+Belge okuma, Türkçe anlatım ve tutarlılık üzerinde durdum. Hatalı bir kaynağı gösterdiğimde modelin cevabını düzeltip düzeltmediğini de sınadım.
+
+03
+Üzerinde çalıştığım konular
+Belgelerimi dışarıya göndermeden, kapalı devre çalışabilmek ve her yanıtın dayandığı satıra dönebilmek istiyorum. Uzun süreli hafıza ve yanıtları ikinci kez denetlemenin yollarını da araştırıyorum.
+
+Asistanı geliştirmeye çalışırken kendisine bir de Akdeniz Köşkü yaptık.
+
+

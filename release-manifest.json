@@ -1,8 +1,8 @@
 {
-  "release": "9.2",
+  "release": "10.1-rc1",
   "archive": "14.0.0",
-  "total_files": 408,
-  "total_bytes": 247219522,
+  "total_files": 439,
+  "total_bytes": 248304354,
   "files": {
     "404.html": {
       "bytes": 1144,
@@ -32,6 +32,18 @@
       "bytes": 22401,
       "sha256": "eb29136ac51018bf391bea3dec10ec25eb90bd9e580b2808c9478577597a48a6"
     },
+    "arastirmalar/arastirmalar.pdf": {
+      "bytes": 52346,
+      "sha256": "d9ceff42b225a98245538747ad5a2b0c2a91f819bf4c032e170eb422e4d23028"
+    },
+    "arastirmalar/arastirmalar.txt": {
+      "bytes": 1064,
+      "sha256": "c994a63c8a5f0b79d029e7f4219014e9b11542aff37108b92773ec07b3d74003"
+    },
+    "arastirmalar/index.html": {
+      "bytes": 4635,
+      "sha256": "6d91ae1badfb08f436902a194596115c3ecb4f2d09ea2a6d9f5baad54913d8a6"
+    },
     "assets/altancore-icon.png": {
       "bytes": 48345,
       "sha256": "a7bbaa7111701d0ecee7c6ada82ea6e0251375fd4fa293b9fd1b6c61c8262f4a"
@@ -39,6 +51,10 @@
     "assets/cover.webp": {
       "bytes": 68274,
       "sha256": "9be0d1f2ef05a54475ecb5b1f3e4d149b470594d1e2fc1946424fe108241295d"
+    },
+    "assets/cube-16.png": {
+      "bytes": 914,
+      "sha256": "2dc7cce2f1d703d46ddcdc18c7fafc93821ab6267fd4cad0cbf5f074875d013b"
     },
     "assets/cube-180.png": {
       "bytes": 43214,
@@ -88,6 +104,34 @@
       "bytes": 53521,
       "sha256": "111745bba34c1deb5e200422dfd2845f7e7b9e3ca87d0d5ca5161ee7fa6379d6"
     },
+    "assets/home/PLAYFAIR-LICENSE": {
+      "bytes": 4449,
+      "sha256": "566be814f8e96e93dfa16101331557eb6b5467e9e03f627c0910fe93ca12300e"
+    },
+    "assets/home/cube-normal.png": {
+      "bytes": 446466,
+      "sha256": "37593444e00a1b1b3f17aeedb8280a1617d654dfb7e1f98847754db4de1d83d9"
+    },
+    "assets/home/cube-still.webp": {
+      "bytes": 376088,
+      "sha256": "16809cb0c05af93621b9d0c3326ccc18125c24cc26731c2f017de531124f6583"
+    },
+    "assets/home/file-preview-textures.js": {
+      "bytes": 1096835,
+      "sha256": "ceac9cc35fdebffc070a3bd17a08c0f3637f757afce9ebce10f984c5c593e0d5"
+    },
+    "assets/home/playfair-italic.woff": {
+      "bytes": 29156,
+      "sha256": "8ae70b79e6ad4283e1a01bae7c0f447e4262b8b2bd147820787368912c34a33b"
+    },
+    "assets/home/playfair-regular.woff": {
+      "bytes": 31552,
+      "sha256": "888630cfa3424000c4799008809025530e878d1e21c5108d871877e1fb1afe21"
+    },
+    "assets/home/scene.webp": {
+      "bytes": 227540,
+      "sha256": "f95d570f125b4e15cb7cb7a80b2e0a27df80352f4c27aae3350ae4df16f350a7"
+    },
     "assets/kronoloji.mp4": {
       "bytes": 5244322,
       "sha256": "d4b25e895b192c0d8bc903ef13d2fb57a0f1ae5c89b4eca1812b9ad0f43e1e03"
@@ -116,9 +160,57 @@
       "bytes": 4915,
       "sha256": "02ae88a71474b9560c677e0af907afcf9a1097b43f8641b400f6a5970fac1ce7"
     },
+    "belgeler/balcali/belge-agi/belge-agi.pdf": {
+      "bytes": 149076,
+      "sha256": "8f222157aa8bfaa2b2dcc2fb231a2bcba56090d6e84ae33960516f647789905f"
+    },
+    "belgeler/balcali/belge-agi/belge-agi.txt": {
+      "bytes": 9760,
+      "sha256": "3149e81784eab3bb62c1999314a7f6f92a41286b705b9e6608fad8562819c699"
+    },
+    "belgeler/balcali/belge-agi/index.html": {
+      "bytes": 15782,
+      "sha256": "79c0c78065c7d06f518add74bc08b135c03e0658cbbca602f11d2f3a99f220ed"
+    },
     "belgeler/balcali/index.html": {
-      "bytes": 19347,
-      "sha256": "7bc2c61124d9deee8e82e117a8e68631a8df27c2dfd0f1e2b427aaf1b949db3e"
+      "bytes": 20931,
+      "sha256": "6b8130364d388c747c41db8c931f46c76c7b3c42de828236099139c7e553bc77"
+    },
+    "belgeler/balcali/karsilastirma/index.html": {
+      "bytes": 14711,
+      "sha256": "0df6295864782bb056b3e7ca8601858a257ff9e889ca0891d53ed668b3553a98"
+    },
+    "belgeler/balcali/karsilastirma/karsilastirma.pdf": {
+      "bytes": 110006,
+      "sha256": "a5b3cda47773aa744e772652eea88968612e2a94e7f15cab5b34491b62cc2fa6"
+    },
+    "belgeler/balcali/karsilastirma/karsilastirma.txt": {
+      "bytes": 9748,
+      "sha256": "a0082e8cd9b1e7e2b79658df1198ae55e7ae411533cf7961967b4bdf883e3789"
+    },
+    "belgeler/balcali/kaynaklar/index.html": {
+      "bytes": 12592,
+      "sha256": "e229e4430d963500a11b89398f52113fd398ad3a923c0b55dc6bafcc62a53e20"
+    },
+    "belgeler/balcali/kaynaklar/kaynaklar.pdf": {
+      "bytes": 82503,
+      "sha256": "ccad2d6937afdd7e9bc89bea54423fb46075e419010de24c35024de2ed91628c"
+    },
+    "belgeler/balcali/kaynaklar/kaynaklar.txt": {
+      "bytes": 7060,
+      "sha256": "f567421a742db39243eb3c53eaeea165983e20a66d2255372c2275e250eb928f"
+    },
+    "belgeler/balcali/kronoloji/index.html": {
+      "bytes": 7208,
+      "sha256": "9efef3dfa2645026a0d2a3fb0d353972ab2c16b23420faa2ee91eb3ba9fcc03d"
+    },
+    "belgeler/balcali/kronoloji/kronoloji.pdf": {
+      "bytes": 60432,
+      "sha256": "67d331cd50d73e7b4ec6f839f4f5838b723d17fb99078baf8e8d7ca23b7de50e"
+    },
+    "belgeler/balcali/kronoloji/kronoloji.txt": {
+      "bytes": 3420,
+      "sha256": "872a48c52b7baa6c60c4f2f32149f635fc1ab5cfcb6f470d0199449137cfd174"
     },
     "belgeler/index.html": {
       "bytes": 719,
@@ -153,16 +245,28 @@
       "sha256": "b29d9cf01cf68f4eb5e028a4b760ea02b41ff9d82eafd4c78129171144b44924"
     },
     "gizlilik/index.html": {
-      "bytes": 3893,
-      "sha256": "2fb8ea04b92fa244c8133182507a6aa32f7df089be60a6e85f2174423c6e4c8b"
+      "bytes": 3928,
+      "sha256": "8c3798e4016105814f2fed83a74fe0e1935de9045b93fbe4a095d79813c20dee"
     },
     "googleea0764f861582bec.html": {
       "bytes": 53,
       "sha256": "12765af68bf72ce3254aeac703ef7727c662bb67338f2efb61f8a9fb1c8071ce"
     },
     "index.html": {
-      "bytes": 1887283,
-      "sha256": "2fde60f8907ba37ea1fdb5801c19db59565f65dcef473bfbd53ca2d1b11728a9"
+      "bytes": 107057,
+      "sha256": "94788fcfcd7a09849a2e14ab25e3e29fa8163e7e3c0e0b7dde634ae605dc191b"
+    },
+    "laboratuvar/index.html": {
+      "bytes": 4736,
+      "sha256": "56c18aeaffcaab9bd16a9a7660df25d7d3d5dc05d5e3bac168da7af069587f13"
+    },
+    "laboratuvar/laboratuvar.pdf": {
+      "bytes": 39885,
+      "sha256": "e998bcf463a5345427867042304c74e3c6875704992cf6583be5800a81f302a3"
+    },
+    "laboratuvar/laboratuvar.txt": {
+      "bytes": 1237,
+      "sha256": "0ad8ad928e346a1cd8c9e23b3eaa43bfc1f8a7fa4a7558c233f9d2f1cae05b2d"
     },
     "media/ai.mp4": {
       "bytes": 7938602,
@@ -279,6 +383,14 @@
     "media/words.webp": {
       "bytes": 58038,
       "sha256": "f6f11d2dc3d2403620d68d54254e6195d562948e20b92688cb09a6bca66bdd12"
+    },
+    "notlar/index.html": {
+      "bytes": 337,
+      "sha256": "535f9a9b8fa2a982f9277cf8320ebd572e1ce52d0fdedac21cef8691b60d19a4"
+    },
+    "okuma.css": {
+      "bytes": 2448,
+      "sha256": "9dac9775e5be50a97225cc061c3cbdf2523b2215eb77737ecc69581216853be3"
     },
     "ozel/0.pdf": {
       "bytes": 727421,
@@ -1625,12 +1737,24 @@
       "sha256": "d81d9a92d81a81d2909c84c2748cd850c33402ba3289e2c839925e24ef5b838b"
     },
     "sitemap.xml": {
-      "bytes": 270,
-      "sha256": "b53f3d355dc4b60283178cead2595b6ac6f639cde05fbc056cc4bc408ea0ac1e"
+      "bytes": 948,
+      "sha256": "75b97355ab72c5ce8d77105518f20abb6f35e34424ad30bfd9978b379f3537b9"
     },
     "style.css": {
       "bytes": 29726,
       "sha256": "0c6133f46f47bdd49c931ecd3117eb072710dbd112723d552b8024d3bcb78085"
+    },
+    "teknoloji/altan-ai/altan-ai.pdf": {
+      "bytes": 55019,
+      "sha256": "0f1e1254ef15914252b77fc18ae8a0fd2d2d378bb9194294689baa34cc151194"
+    },
+    "teknoloji/altan-ai/altan-ai.txt": {
+      "bytes": 1123,
+      "sha256": "ae01aa77d9e8ed62101d758e608ec7cfab032493ae2c2656912ed9a29edb17df"
+    },
+    "teknoloji/altan-ai/index.html": {
+      "bytes": 4633,
+      "sha256": "10989c0af3d3005692ed6708e1a0c6dfab114d35ab3e4723a91ee498bd02d3e9"
     },
     "tree.js": {
       "bytes": 2443,

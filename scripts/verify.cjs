@@ -24,7 +24,7 @@ const ids=new Set(data.documents.map(d=>d.id))
 for(const c of data.cases)for(const id of c.docs)assert(ids.has(id))
 for(const d of data.documents)for(const x of d.excerpts||[]){present(x.url);assert.equal(x.redaction,'approved')}
 assert.deepEqual([data.scenes.length,data.cases.length,ids.size,refs],[6,9,22,59])
-for(const f of ['index.html','belgeler/balcali/index.html','gizlilik/index.html','belgeler/index.html','altanai/index.html']){
+for(const f of ['index.html','belgeler/balcali/index.html','gizlilik/index.html','belgeler/index.html','altanai/index.html','notlar/index.html','laboratuvar/index.html','arastirmalar/index.html','teknoloji/altan-ai/index.html','belgeler/balcali/kronoloji/index.html','belgeler/balcali/karsilastirma/index.html','belgeler/balcali/kaynaklar/index.html','belgeler/balcali/belge-agi/index.html']){
  const html=read(f).replace(/<script[^>]*>[\s\S]*?<\/script>/gi,tag=>tag.slice(0,tag.indexOf('>')+1))
  for(const m of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)){
  const url=new URL(m[1],'http://local/'+f)
@@ -36,7 +36,7 @@ for(const f of list){
  const buf=fs.readFileSync('public/'+f)
  result[f]={bytes:buf.length,sha256:crypto.createHash('sha256').update(buf).digest('hex')}
 }
-const manifest={release:'9.2',archive:'14.0.0',total_files:list.length,total_bytes:Object.values(result).reduce((n,v)=>n+v.bytes,0),files:result}
+const manifest={release:'10.1-rc1',archive:'14.0.0',total_files:list.length,total_bytes:Object.values(result).reduce((n,v)=>n+v.bytes,0),files:result}
 if(process.argv.includes('--write'))fs.writeFileSync('release-manifest.json',JSON.stringify(manifest,null,2)+'\n')
 else assert.deepEqual(manifest,JSON.parse(fs.readFileSync('release-manifest.json')))
 console.log({refs,previews,files:list.length,bytes:manifest.total_bytes})
