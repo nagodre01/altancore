@@ -1,20 +1,20 @@
 {
   "release": "9.2",
   "archive": "14.0.0",
-  "total_files": 402,
-  "total_bytes": 246753993,
+  "total_files": 408,
+  "total_bytes": 247219522,
   "files": {
     "404.html": {
-      "bytes": 894,
-      "sha256": "8188fdbf1a4e4bfa355f58a3f51a688f66b20ae7dd098c58ebea613ac7f929cc"
+      "bytes": 1144,
+      "sha256": "c8156818cb08c3080a18055e9cd277f948b5aa44de05f9a102790bc817fef1a6"
     },
     "BingSiteAuth.xml": {
       "bytes": 85,
       "sha256": "2a6bc6dcbff170a6d65e58ae9c0f44603ee95d51cb318a6fbcc22c253ea596ca"
     },
     "altanai/index.html": {
-      "bytes": 436,
-      "sha256": "845b00dd0a0ef6378823d50c4fb6bf6cadcd02b5c031e5ca76e53a3950eb37f2"
+      "bytes": 745,
+      "sha256": "bbb4a9454845130c566c2b0d9ac438110b4fa569c516d9dfad7e674ccf2dbf09"
     },
     "analytics-config.js": {
       "bytes": 341,
@@ -33,12 +33,32 @@
       "sha256": "eb29136ac51018bf391bea3dec10ec25eb90bd9e580b2808c9478577597a48a6"
     },
     "assets/altancore-icon.png": {
-      "bytes": 14107,
-      "sha256": "45a6451e3b810bb4560e9989ec337231b3329f876b5ffa6e0fdcf27ad118ad46"
+      "bytes": 48345,
+      "sha256": "a7bbaa7111701d0ecee7c6ada82ea6e0251375fd4fa293b9fd1b6c61c8262f4a"
     },
     "assets/cover.webp": {
       "bytes": 68274,
       "sha256": "9be0d1f2ef05a54475ecb5b1f3e4d149b470594d1e2fc1946424fe108241295d"
+    },
+    "assets/cube-180.png": {
+      "bytes": 43214,
+      "sha256": "012a256eadc3112d51f31e857d972b3871476e6f575de4f44b2b8d2505fca2ab"
+    },
+    "assets/cube-192.png": {
+      "bytes": 48345,
+      "sha256": "a7bbaa7111701d0ecee7c6ada82ea6e0251375fd4fa293b9fd1b6c61c8262f4a"
+    },
+    "assets/cube-32.png": {
+      "bytes": 2721,
+      "sha256": "f340148319171bc2dbbbacd74db7dfd6c97355842fc0ebd37b5327b5eb9d6eea"
+    },
+    "assets/cube-512.png": {
+      "bytes": 285227,
+      "sha256": "d1eb6ac233bf8c474bff6ed86643113da0a93292a51ef5426e220e3d1ef224fe"
+    },
+    "assets/cube-96.png": {
+      "bytes": 15666,
+      "sha256": "8853cceb186fe17a93d90dc2552e78fb988c9a6c1b29e4f7c11e1602bfb7bac9"
     },
     "assets/evidence/d02-kabul.pdf": {
       "bytes": 51744,
@@ -93,16 +113,16 @@
       "sha256": "7472c6e295cf87bfb3c41cb744945466f41b107ddf281bfd4fed766287e4d05f"
     },
     "base.js": {
-      "bytes": 4942,
-      "sha256": "19dfed169e6031d805292a3a9328fdec91e39a7f0867102956af556ab643cc81"
+      "bytes": 4915,
+      "sha256": "02ae88a71474b9560c677e0af907afcf9a1097b43f8641b400f6a5970fac1ce7"
     },
     "belgeler/balcali/index.html": {
-      "bytes": 18631,
-      "sha256": "9454c0a9094e28f7c59b85292574a8ee46ee5594202cb4b7d3f1893ca84f1ef7"
+      "bytes": 19347,
+      "sha256": "7bc2c61124d9deee8e82e117a8e68631a8df27c2dfd0f1e2b427aaf1b949db3e"
     },
     "belgeler/index.html": {
-      "bytes": 410,
-      "sha256": "9564fbc5dcce426486705f942e83fa5329fe2ed07e752a057894b5b7db92f4ec"
+      "bytes": 719,
+      "sha256": "54d21d1a0d5f4ef59ef8fa87e24b00455e86e42b7ae9acba6327c04a76e83971"
     },
     "brand.css": {
       "bytes": 5371,
@@ -128,17 +148,21 @@
       "bytes": 268,
       "sha256": "1b4ca31f67d0ee7b38cac1e8ad4eb2f6b49717d31cb1962be6811db40e533415"
     },
+    "favicon.ico": {
+      "bytes": 32038,
+      "sha256": "b29d9cf01cf68f4eb5e028a4b760ea02b41ff9d82eafd4c78129171144b44924"
+    },
     "gizlilik/index.html": {
-      "bytes": 3637,
-      "sha256": "777e30ff46a6dfc74663d3c203d33505a2297de7369d883d47e6246781121cc7"
+      "bytes": 3893,
+      "sha256": "2fb8ea04b92fa244c8133182507a6aa32f7df089be60a6e85f2174423c6e4c8b"
     },
     "googleea0764f861582bec.html": {
       "bytes": 53,
       "sha256": "12765af68bf72ce3254aeac703ef7727c662bb67338f2efb61f8a9fb1c8071ce"
     },
     "index.html": {
-      "bytes": 1885074,
-      "sha256": "1e12760c7264fc0f8986beec2ad9791dabc9583fe78938c8e34f4d89d0a4ef4e"
+      "bytes": 1887283,
+      "sha256": "2fde60f8907ba37ea1fdb5801c19db59565f65dcef473bfbd53ca2d1b11728a9"
     },
     "media/ai.mp4": {
       "bytes": 7938602,
@@ -1601,8 +1625,8 @@
       "sha256": "d81d9a92d81a81d2909c84c2748cd850c33402ba3289e2c839925e24ef5b838b"
     },
     "sitemap.xml": {
-      "bytes": 212,
-      "sha256": "b42c8b5352cba2747769ec32c96e7bfc21f5ced96f0b5c7498bca8b41f93ab0a"
+      "bytes": 270,
+      "sha256": "b53f3d355dc4b60283178cead2595b6ac6f639cde05fbc056cc4bc408ea0ac1e"
     },
     "style.css": {
       "bytes": 29726,

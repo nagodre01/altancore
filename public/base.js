@@ -82,7 +82,7 @@
       notify('Bağlantıyı seçip elle kopyalayabilirsiniz');
     }
   };
-  $('shareTop').onclick=()=>openShare('AltanCore — Erdoğan Altan | Araştırma, Süreç Analizi ve Yerel Yapay Zekâ');
+  $('shareTop').onclick=()=>openShare('Belgeler Konuşuyor — Balcalı Dosyası | AltanCore');
   // Unhandled runtime errors cannot silently leave all content blank.
   addEventListener('load',()=>{
     if(!received.has('research'))unavailable('Araştırma bölümleri başlatılamadı.',['timelineBody','caseGrid','chapterList','networkNodes','docGrid']);
