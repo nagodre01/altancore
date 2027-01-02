@@ -36,7 +36,7 @@ for(const f of list){
  const buf=fs.readFileSync('public/'+f)
  result[f]={bytes:buf.length,sha256:crypto.createHash('sha256').update(buf).digest('hex')}
 }
-const manifest={release:'10.1-rc1',archive:'14.0.0',total_files:list.length,total_bytes:Object.values(result).reduce((n,v)=>n+v.bytes,0),files:result}
+const manifest={release:'11.2',archive:'14.0.0',total_files:list.length,total_bytes:Object.values(result).reduce((n,v)=>n+v.bytes,0),files:result}
 if(process.argv.includes('--write'))fs.writeFileSync('release-manifest.json',JSON.stringify(manifest,null,2)+'\n')
 else assert.deepEqual(manifest,JSON.parse(fs.readFileSync('release-manifest.json')))
 console.log({refs,previews,files:list.length,bytes:manifest.total_bytes})
