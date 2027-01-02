@@ -33,6 +33,26 @@ async function test(){
  assert(urls[0].endsWith('/ozel/27.pdf#page=22')&&urls[1].endsWith('/ozel/8.png'),urls.join())
  await fit()
  }
+ await go('');await p.click('#play')
+ await p.waitForFunction(()=>{const v=document.querySelector('article video');return v&&v.readyState>=2&&v.currentTime>.05})
+ assert.equal(await p.getAttribute('article video','src'),'media/story.mp4')
+ const storyInfo=await p.locator('article video').evaluate(v=>[v.videoWidth,v.videoHeight,v.duration,v.textTracks.length])
+ assert.deepEqual(storyInfo.slice(0,2),[1920,1080]);assert(Math.abs(storyInfo[2]-60)<.2);assert.equal(storyInfo[3],2)
+ await p.locator('.scripttext summary').click();assert.match(await p.innerText('.scripttext p'),/teknolojinin sınırlarını kurcalarken/)
+ await p.locator('[data-cut="20"]').click();await p.waitForFunction(()=>document.querySelector('article video').currentTime>=20)
+ await fit();await p.click('.close');await p.waitForSelector('dialog',{state:'hidden'})
+ if(width===390){
+  for(const [hash,file,dur] of [['alti-yil-sonra','line',94],['kaca-bolersen-ihale-olmaz','comic',60],['o-satir','line',94]]){
+   await go('#'+hash);await p.waitForSelector('dialog[open] video')
+   assert.equal(await p.getAttribute('article video','src'),'media/'+file+'.mp4')
+   assert.equal(await p.getAttribute('article video track','src'),'media/'+file+'.vtt')
+   await p.evaluate(()=>document.querySelector('article video').play())
+   await p.waitForFunction(()=>document.querySelector('article video').currentTime>.05)
+   assert(Math.abs(await p.locator('article video').evaluate(v=>v.duration)-dur)<2)
+   await fit();await p.click('.close');await p.waitForSelector('dialog',{state:'hidden'})
+  }
+ }
+ console.log(width,'V11.2 film, subtitles, transcript, chapters, legacy links OK')
  await go('');await p.click('.projects [data-panel=archive]')
  assert.match(await p.innerText('.counts'),/22 kaynak/)
  await fit()

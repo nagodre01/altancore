@@ -1,8 +1,8 @@
 {
-  "release": "10.1-rc1",
+  "release": "11.2",
   "archive": "14.0.0",
-  "total_files": 439,
-  "total_bytes": 248304354,
+  "total_files": 443,
+  "total_bytes": 329901010,
   "files": {
     "404.html": {
       "bytes": 1144,
@@ -253,8 +253,8 @@
       "sha256": "12765af68bf72ce3254aeac703ef7727c662bb67338f2efb61f8a9fb1c8071ce"
     },
     "index.html": {
-      "bytes": 107057,
-      "sha256": "94788fcfcd7a09849a2e14ab25e3e29fa8163e7e3c0e0b7dde634ae605dc191b"
+      "bytes": 108285,
+      "sha256": "d1b5c9874fe71a01734b78d3f367c17c5751c79a5d034d39bc466bd6b5410e98"
     },
     "laboratuvar/index.html": {
       "bytes": 4736,
@@ -289,12 +289,16 @@
       "sha256": "e874d5790f239cb609bd7756140bd5c68e594357de0238f7ad04aa8291f3f17c"
     },
     "media/comic.mp4": {
-      "bytes": 6054791,
-      "sha256": "95cbeca8d58f95c6de88a3b74598c758ae6a5e8e2426017c1e9149ad212d32eb"
+      "bytes": 9443115,
+      "sha256": "b7a764de749c93ae8466a28299e064a6c7e6fc7b02633d731241f63cfe98353c"
+    },
+    "media/comic.vtt": {
+      "bytes": 1113,
+      "sha256": "73e67532ddcb7af40105b91ec6360135311ce7bd63bf2c309b74491f815701a2"
     },
     "media/comic.webp": {
-      "bytes": 93678,
-      "sha256": "3c0b3602591f5d5fd77162c3c4a0ce5d9b7c2f6ce157525e8f0e84883701ecd5"
+      "bytes": 78624,
+      "sha256": "faf878fb6ce232b70c554806de8f707e521954162267e06ddfcec612fb01cc13"
     },
     "media/hesap.mp4": {
       "bytes": 9909854,
@@ -305,8 +309,16 @@
       "sha256": "cd4daea8848a177f27b22121077212ef06e941044fd0045d7d846ce593aa4623"
     },
     "media/line.mp4": {
-      "bytes": 28063546,
-      "sha256": "336f916a79d811966dd5ba081efa24337a534728520b12ddfa60a837afefbb21"
+      "bytes": 43954045,
+      "sha256": "1e84370aaa652d75dde175d5376921219ef5d086998225a70df9b4daffe48da9"
+    },
+    "media/line.vtt": {
+      "bytes": 1832,
+      "sha256": "c766baeeb7690f4e11e71ef07b5e69ace122c6ab9437bfee6c0917dc6ee4745e"
+    },
+    "media/line.webp": {
+      "bytes": 32072,
+      "sha256": "677d01d7f8508951c192429c89bd9749be79c1e625a36242d5a7088adaf6acd7"
     },
     "media/memory.mp4": {
       "bytes": 7591637,
@@ -369,8 +381,12 @@
       "sha256": "0b377baec6bb4190bbc85446f439e30814c550080f6ddda23e66ff89cf151896"
     },
     "media/story.mp4": {
-      "bytes": 9116177,
-      "sha256": "d4e3500fc3e1633a9aaac428fcf1bdc936b96339de1f1699a68dc35292da2a31"
+      "bytes": 71369751,
+      "sha256": "74561d085212a24d70c3084b259e94c5c9ba140efb0b5e1963321d715ebfb81b"
+    },
+    "media/story.webp": {
+      "bytes": 43068,
+      "sha256": "43b1f6c3097b6ca142b994b37a69519b8703bc8207db88ac57a11c4cddbbc886"
     },
     "media/villa.webp": {
       "bytes": 378704,

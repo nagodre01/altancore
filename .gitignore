@@ -11,3 +11,7 @@ Thumbs.db
 *.zip
 *.log
 _site/
+# Generated at build from integrity-checked video parts.
+public/media/story.mp4
+public/media/line.mp4
+public/media/comic.mp4
